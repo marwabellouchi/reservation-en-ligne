@@ -9,6 +9,6 @@ const vue = html => $('#app').innerHTML = html;
 const form = (id, fn) => $(id).onsubmit = e => { e.preventDefault(); fn(Object.fromEntries(new FormData(e.target))); };
 async function run(q, ok) {
   const { data, error } = await q;
-  if (error) { msg(error.code === '42501' ? 'Action refusée : choisissez une date future.' : error.message); return null; }
+  if (error) { msg(error.code === '42501' ? 'Action refusée : choisissez une date future.' : error.code === '23505' ? 'Ce créneau est déjà occupé.' : error.message); return null; }
   msg(ok); return data ?? true;
 }

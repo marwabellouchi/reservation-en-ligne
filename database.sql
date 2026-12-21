@@ -50,3 +50,9 @@ create policy r_maj on reservations for update using(user_id=auth.uid() or is_ad
 
 insert into services(nom,categorie,prix,description) values
 ('Chambre double','Hôtel',400,'Chambre pour deux personnes'),('Coupe et brushing','Beauté',120,'Séance d''une heure'),('Terrain de padel','Sport',200,'Location d''une heure');
+grant usage on schema public to anon, authenticated;
+grant select on public.services to anon;
+grant select, insert, update, delete on public.services to authenticated;
+grant select, insert, update on public.reservations to authenticated;
+grant select, update on public.profiles to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
